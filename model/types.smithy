@@ -35,26 +35,45 @@ enum Language {
 
 enum LanguageCode {
     /// Cantonese
-    CHINESE_YUE= "yue"
+    CHINESE_YUE = "yue"
+
     ENGLISH = "eng"
+
     AFRIKAANS = "afr"
+
     SPANISH = "spa"
+
     ARABIC = "ara"
+
     FRENCH = "fra"
-    GERMAN = "deu"  
+
+    GERMAN = "deu"
+
     RUSSIAN = "rus"
+
     /// Mandarin
     CHINESE_MANDARIN = "cmn"
+
     PORTUGUESE = "por"
+
     JAPANESE = "jpn"
+
     /// Min Nan
     CHINESE_MINNAN = "nan"
+
     FILIPINO = "fil"
+
     INDONESIAN = "ind"
+
     ITALIAN = "ita"
+
     THAI = "tha"
-    OTHER = "other" 
+
+    OTHER = "other"
+
     MALAY = "msa"
+
     VIETNAMESE = "vie"
+
     TURKISH = "tur"
 }

@@ -22,19 +22,22 @@ structure HTTP5xxResp {
 
 /// Mixin attaching the standard 4xx/5xx error responses to an operation.
 @mixin
-operation OperationErrors  {
+operation OperationErrors {
     errors: [
-        HTTP4xxResp,
+        HTTP4xxResp
         HTTP5xxResp
     ]
 }
 
 structure Error {
     code: ErrorCode
+
     case: String
+
     /// A developer-facing error message, which should be in English.
     /// It must not be used as a user-facing error message.
     message: String
+
     details: Document
 }
 
@@ -42,10 +45,10 @@ structure Error {
 /// - 0 OK
 ///
 ///     HTTP Mapping: 200 OK
-/// - 1 OP_CANCELLED means the operation was cancelled, typically by the caller.
+/// - 1 CANCELLED means the operation was cancelled, typically by the caller.
 ///
 ///     HTTP Mapping: 499 Client Closed Request
-/// - 2 Unknown error. For example, this error may be returned when
+/// - 2 UNKNOWN error. For example, this error may be returned when
 ///     a 'Status' value received from another address space belongs to
 ///     an error space that is not known in this address space. Also
 ///     errors raised by APIs that do not return enough error information
@@ -70,7 +73,7 @@ structure Error {
 ///     Note to server developers: if a request is denied for an entire class
 ///     of users, such as gradual feature rollout or undocumented allowlist,
 ///     `NOT_FOUND` may be used. If a request is denied for some users within
-///     a class of users, such as user-based access control, `PermissionDenied`
+///     a class of users, such as user-based access control, `PERMISSION_DENIED`
 ///     must be used.
 ///
 ///     HTTP Mapping: 404 Not Found
@@ -80,14 +83,14 @@ structure Error {
 ///     HTTP Mapping: 409 Conflict
 /// - 7 PERMISSION_DENIED means that the caller does not have permission to execute the specified
 ///     operation. `PERMISSION_DENIED` must not be used for rejections caused by
-///     exhausting some resource (use `RESOURCE_EXHAUSTED` instead for those errors).
+///     exhausting some resource (use `TOO_MANY_REQUESTS` instead for those errors).
 ///     `PERMISSION_DENIED` must not be used if the caller can not be identified
 ///     (use `UNAUTHENTICATED` instead for those errors. This error code does not
 ///     imply the request is valid or the requested entity exists or satisfies
 ///     other pre-conditions.
 ///
 ///     HTTP Mapping: 403 Forbidden
-/// - 8  RESOURCE_EXHAUSTED means that some resource has been exhausted, perhaps
+/// - 8  TOO_MANY_REQUESTS means that some resource has been exhausted, perhaps
 ///      a per-user quota, or perhaps the entire file system is out of space.
 ///
 ///      HTTP Mapping: 429 Too Many Requests
@@ -137,7 +140,7 @@ structure Error {
 ///      or not supported/enabled in this service.
 ///
 ///      HTTP Mapping: 501 Not Implemented
-/// - 13 Internal error. This means that some invariants expected by the
+/// - 13 INTERNAL_ERROR. This means that some invariants expected by the
 ///      underlying system have been broken. This error code is reserved
 ///      for serious errors.
 ///
@@ -168,14 +171,14 @@ structure Error {
 ///
 enum ErrorCode {
     OK = "0"
-    OP_CANCELLED = "1"
-    UNKNOWN_ERROR = "2"
+    CANCELLED = "1"
+    UNKNOWN = "2"
     ILLEGAL_INPUT = "3"
     TIMEOUT = "4"
     NOT_FOUND = "5"
     ALREADY_EXISTS = "6"
     PERMISSION_DENIED = "7"
-    RESOURCE_EXHAUSTED = "8"
+    TOO_MANY_REQUESTS = "8"
     FAILED_PRECONDITION = "9"
     OP_ABORTED = "10"
     OUT_OF_RANGE = "11"

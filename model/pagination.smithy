@@ -5,6 +5,7 @@ namespace common
 enum SortOrder {
     /// Ascending
     ASC = "asc"
+
     /// Descending
     DESC = "desc"
 }

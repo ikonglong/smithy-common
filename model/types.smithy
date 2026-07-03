@@ -6,12 +6,14 @@ document JSONSchema
 
 document Any
 
-/// 国际化文本，格式为 {"en": "English", "zh-CN": "中文"}
+/// Internationalized text in the format {"en": "English", "zh-CN": "中文"}
 map I18nText {
     key: String
     value: String
 }
 
+/// Language identifiers using English names (e.g., "english", "chinese").
+/// For ISO 639-3 codes, see `LanguageCode`.
 enum Language {
     ENGLISH = "english"
     CHINESE = "chinese"
@@ -33,6 +35,8 @@ enum Language {
     MULTILINGUAL = "multilingual"
 }
 
+/// ISO 639-3 language codes (e.g., "eng", "cmn", "deu").
+/// For full English language names, see `Language`.
 enum LanguageCode {
     /// Cantonese
     CHINESE_YUE = "yue"

@@ -10,7 +10,8 @@ enum SortOrder {
     DESC = "desc"
 }
 
-/// Common pagination parameters for list operations
+/// Common pagination parameters for list operations.
+/// Uses cursor-based pagination with object IDs as position markers.
 @mixin
 structure PagingParams {
     /// This specifies a limit on the number of objects to return, ranging
@@ -19,26 +20,23 @@ structure PagingParams {
     @range(min: 1, max: 100)
     limit: Integer
 
-    /// A cursor to use in pagination. starting_after is an object ID that
-    /// defines your place in the list. For example, if you make a list
-    /// request and receive 100 objects, ending with obj_foo, your subsequent
-    /// call can include starting_after=obj_foo to fetch the next page of
-    /// the list.
+    /// An object ID that defines your place in the list. For example, if you
+    /// make a list request and receive 100 objects, ending with obj_foo, your
+    /// subsequent call can include starting_after=obj_foo to fetch the next
+    /// page of the list.
     @httpQuery("starting_after")
     starting_after: String
 
-    /// A cursor to use in pagination. ending_before is an object ID that
-    /// defines your place in the list. For example, if you make a list
-    /// request and receive 100 objects, starting with obj_bar, your
-    /// subsequent call can include ending_before=obj_bar to fetch the
+    /// An object ID that defines your place in the list. For example, if you
+    /// make a list request and receive 100 objects, starting with obj_bar,
+    /// your subsequent call can include ending_before=obj_bar to fetch the
     /// previous page of the list.
     @httpQuery("ending_before")
     ending_before: String
 
     /// Default sort order.
     /// Note: Regardless of this parameter, **the returned list is always
-    /// sorted in ascending order by time/ID (oldest to newest)** for a
-    /// natural reading experience.
+    /// sorted in ascending order by time/ID (oldest to newest).**
     /// This parameter only determines **the entry point of the initial
     /// request** (when neither starting_after nor ending_before is
     /// provided):

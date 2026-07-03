@@ -85,7 +85,7 @@ structure Error {
 ///     operation. `PERMISSION_DENIED` must not be used for rejections caused by
 ///     exhausting some resource (use `TOO_MANY_REQUESTS` instead for those errors).
 ///     `PERMISSION_DENIED` must not be used if the caller can not be identified
-///     (use `UNAUTHENTICATED` instead for those errors. This error code does not
+///     (use `UNAUTHENTICATED` instead for those errors). This error code does not
 ///     imply the request is valid or the requested entity exists or satisfies
 ///     other pre-conditions.
 ///
@@ -129,7 +129,7 @@ structure Error {
 ///      `OUT_OF_RANGE` if asked to read from an offset past the current
 ///      file size.
 ///
-///      There is a fair bit of overlap between `FAILED_PRECONDITION` and
+///      There is significant overlap between `FAILED_PRECONDITION` and
 ///      `OUT_OF_RANGE`. We recommend using `OUT_OF_RANGE` (the more specific
 ///      error when it applies so that callers who are iterating through
 ///      a space can easily look for an `OUT_OF_RANGE` error to detect when
@@ -148,24 +148,25 @@ structure Error {
 /// - 14 UNAVAILABLE means that the service is currently unavailable. This is
 ///      most likely a transient condition, which can be corrected by retrying
 ///      with a backoff. Note that it is not always safe to retry
-///      non-idemponent operations.
+///      non-idempotent operations.
 ///
 ///      See the guidelines above for deciding between `FAILED_PRECONDITION`,
 ///      `OP_ABORTED`, and `UNAVAILABLE`.
 ///
 ///      HTTP Mapping: 503 Service Unavailable
-/// - 15 ILLEGAL_STATE means that unrecoverable data loss or corruption.
+/// - 15 ILLEGAL_STATE means that unrecoverable data loss or corruption has occurred.
 ///
 ///      HTTP Mapping: 500 Internal Server Error
 /// - 16 UNAUTHENTICATED means that the request does not have valid authentication
 ///      credentials for the operation.
 ///
 ///     HTTP Mapping: 401 Unauthorized
-/// - 29 ILLEGAL_ARG means that the arguments passed to a server-internal operation is illegal.
+/// - 17..28 are reserved for future use.
+/// - 29 ILLEGAL_ARG means that the arguments passed to a server-internal operation are illegal.
 ///
 ///      HTTP Mapping: 500 Internal Server Error
-/// - 30 AUTHORIZATION_EXPIRED means a user's authorization expired, and it is
-///      needed to log-in again and reauthorize.
+/// - 30 AUTHORIZATION_EXPIRED means that the user's authorization has expired;
+///      the user must log in again to reauthorize.
 ///
 ///      HTTP Mapping: 401 Unauthorized
 ///

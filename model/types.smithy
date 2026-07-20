@@ -6,39 +6,34 @@ document JSONSchema
 
 document Any
 
-/// HTTP request header: Idempotency-Key: KG5LxwFBepaKHyUD.
+/// Adds the `Idempotency-Key` request header to a write operation that supports
+/// safe retries.
 ///
-/// This header supports idempotency for safely retrying requests without accidentally
-/// performing the same operation twice. When creating or updating an object, use
-/// an idempotency key. Then, if a connection error occurs, you can safely repeat
-/// the request without risk of creating a second object or performing the update
-/// twice.
+/// A client generates one key for a logical operation and reuses that key for
+/// retries of the same request. During the 24-hour retention period, the service
+/// replays the original response for the same request and rejects a key reused
+/// with a different request.
 ///
-/// To perform an idempotent request, provide an additional IdempotencyKey element
-/// to the request options.
-///
-/// All `POST` requests accept idempotency keys. Don't send idempotency keys in `GET`
-/// and `DELETE` requests because it has no effect. These requests are idempotent by
-/// definition.
+/// Apply this mixin only when the service implements that contract. Do not apply
+/// it to `GET` or `DELETE` operations, which are idempotent by definition.
 @mixin
 structure IdempotencyHeader {
-    /// Client-generated idempotency key. Reusing it for the same request within
-    /// 24 hours replays the original response; a different request is rejected.
+    /// Client-generated key for one logical operation.
     @length(max: 255)
     @httpHeader("Idempotency-Key")
     @required
     idempotency_key: String
 }
 
-/// UUIDv4 identifier for a single HTTP request attempt.
+/// Lowercase UUIDv4 identifier for a single HTTP request attempt.
 @length(min: 36, max: 36)
 @pattern("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
 string RequestId
 
-/// Common protocol-level members included in operation outputs.
+/// Common HTTP response members for operation outputs.
 @mixin
 structure CommonOutput {
-    /// HTTP response header: Request-Id: 550e8400-e29b-41d4-a716-446655440000.
+    /// Identifier returned in the `Request-Id` response header.
     @httpHeader("Request-Id")
     @required
     request_id: RequestId

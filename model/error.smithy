@@ -4,6 +4,7 @@ namespace common
 
 use smithytranslate#contentType
 
+/// Standard client-error output. Includes `Request-Id` through `CommonOutput`.
 @error("client")
 structure HTTP4xxOutput with [CommonOutput] {
     @httpPayload
@@ -12,6 +13,7 @@ structure HTTP4xxOutput with [CommonOutput] {
     body: Error
 }
 
+/// Standard server-error output. Includes `Request-Id` through `CommonOutput`.
 @error("server")
 structure HTTP5xxOutput with [CommonOutput] {
     @httpPayload
@@ -29,6 +31,7 @@ operation OperationErrors {
     ]
 }
 
+/// Standard JSON error body.
 structure Error {
     code: ErrorCode
 

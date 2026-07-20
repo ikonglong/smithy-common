@@ -14,7 +14,7 @@ group = "com.github.ikonglong"
 // JitPack maps the requested version (a git tag or `main-SNAPSHOT`) onto the built
 // artifact, so this value is only a local default and does not need to be bumped
 // per release while we publish via `main-SNAPSHOT`.
-version = "0.1.0"
+version = "0.2.0"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17

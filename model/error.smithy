@@ -5,18 +5,18 @@ namespace common
 use smithytranslate#contentType
 
 @error("client")
-structure HTTP4xxResp {
+structure HTTP4xxOutput with [CommonOutput] {
     @httpPayload
-    @required
     @contentType("application/json")
+    @required
     body: Error
 }
 
 @error("server")
-structure HTTP5xxResp {
+structure HTTP5xxOutput with [CommonOutput] {
     @httpPayload
-    @required
     @contentType("application/json")
+    @required
     body: Error
 }
 
@@ -24,8 +24,8 @@ structure HTTP5xxResp {
 @mixin
 operation OperationErrors {
     errors: [
-        HTTP4xxResp
-        HTTP5xxResp
+        HTTP4xxOutput
+        HTTP5xxOutput
     ]
 }
 

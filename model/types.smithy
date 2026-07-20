@@ -2,6 +2,12 @@ $version: "2.0"
 
 namespace common
 
+// Smithy does not permit binding the `Authorization` header with `@httpHeader`.
+// Model authentication on the service or operation with standard traits such as
+// `@httpBearerAuth` or `@httpApiKeyAuth` instead. See:
+// https://smithy.io/2.0/spec/http-bindings.html#restricted-http-headers
+// https://smithy.io/2.0/spec/authentication-traits.html
+
 document JSONSchema
 
 document Any
